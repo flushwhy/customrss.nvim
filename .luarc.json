@@ -3,11 +3,13 @@
   "runtime.version": "LuaJIT",
   "workspace.library": [
     "${env:VIMRUNTIME}",
+    "${env:VIMRUNTIME}/lua",
     "$VIM/runtime/lua",
     "${3rd}/luv/library",
     "${3rd}/luassert/library"
   ],
   "workspace.checkThirdParty": false,
   "diagnostics.libraryFiles": "Disable",
+  "diagnostics.globals": ["vim"],
   "type.castTypeToAny": "Disable"
 }

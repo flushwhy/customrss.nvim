@@ -8,12 +8,18 @@ local M = {}
 ---@param timeout_ms integer
 ---@param cb fun(ok: boolean, body_or_err: string)
 local function curl_get(url, timeout_ms, cb)
-  if vim.fn.executable("curl") == 0 then
+  if type(url) ~= "string" or url == "" then
+    return cb(false, "invalid feed URL")
+  end
+
+  local curl = vim.fn.exepath("curl")
+  if curl == "" or vim.fn.executable(curl) == 0 then
     return cb(false, "curl executable not found in $PATH")
   end
-  local timeout_sec = math.max(1, math.ceil(timeout_ms / 1000))
-  vim.system({
-    "curl",
+
+  local timeout_sec = math.max(1, math.ceil((tonumber(timeout_ms) or 10000) / 1000))
+  local ok, err = pcall(vim.system, {
+    curl,
     "--silent",
     "--show-error",
     "--location",
@@ -33,6 +39,10 @@ local function curl_get(url, timeout_ms, cb)
       end
     end)
   end)
+
+  if not ok then
+    cb(false, ("failed to start curl: %s"):format(tostring(err)))
+  end
 end
 M._curl_get = curl_get -- exposed for tests/mocking
 
