@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/flushwhy/customrss.nvim/compare/v1.0.0...v1.0.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* guard curl spawn failures ([1f8700b](https://github.com/flushwhy/customrss.nvim/commit/1f8700badfb28d9fb30d886c34b372c6e6b55153))
+
 ## 1.0.0 (2026-09-25)
 
 
